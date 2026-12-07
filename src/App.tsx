@@ -11,6 +11,7 @@ import { HookFlowZone } from './zones/HookFlow';
 import { LoopZone } from './zones/Loop';
 import { VmZone } from './zones/VmZone';
 import { StorageZone } from './zones/Storage';
+import { NetcodeZone } from './zones/Netcode';
 import { zoneById } from './content/zones';
 import { DojoPage } from './ui/DojoPage';
 import { PlanPage } from './ui/PlanPage';
@@ -21,6 +22,7 @@ const ZONE_VIEWS: Record<string, ComponentType> = {
   loop: LoopZone,
   vm: VmZone,
   storage: StorageZone,
+  netcode: NetcodeZone,
 };
 
 export function App() {
