@@ -8,6 +8,7 @@ import { MapPage } from './ui/MapPage';
 import { ProfilePage } from './ui/ProfilePage';
 import { BankZone } from './zones/Bank';
 import { HookFlowZone } from './zones/HookFlow';
+import { LoopZone } from './zones/Loop';
 import { zoneById } from './content/zones';
 import { DojoPage } from './ui/DojoPage';
 import { PlanPage } from './ui/PlanPage';
@@ -15,6 +16,7 @@ import { PlanPage } from './ui/PlanPage';
 const ZONE_VIEWS: Record<string, ComponentType> = {
   bank: BankZone,
   hookflow: HookFlowZone,
+  loop: LoopZone,
 };
 
 export function App() {

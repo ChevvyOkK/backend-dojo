@@ -136,7 +136,8 @@ button.small, .btn.small { min-height: 32px; padding: 4px 10px; font-size: 0.82r
 button.t1 { border-color: var(--t1); color: var(--t1); }
 button.t2 { border-color: var(--t2); color: var(--t2); }
 
-.seg { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--line-2); border-radius: 9px; overflow: hidden; }
+.seg { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--line-2); border-radius: 9px; overflow: hidden; max-width: 100%; }
+.seg button { flex: 1 1 auto; }
 .seg button { border: none; border-radius: 0; min-height: 36px; background: transparent; color: var(--muted); border-right: 1px solid var(--line); }
 .seg button:last-child { border-right: none; }
 .seg button[aria-pressed='true'] { background: var(--paper); color: var(--ink); font-weight: 600; }
