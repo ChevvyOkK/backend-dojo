@@ -104,7 +104,7 @@ p { margin: 0 0 0.8em; }
 .nav a[aria-current='page'] { color: var(--paper); background: var(--panel-2); }
 .nav a[aria-current='page'] .ico { color: var(--seal); }
 @media (min-width: 900px) {
-  .nav { position: sticky; top: 57px; bottom: auto; justify-content: flex-start; gap: 4px; background: transparent; border: none; padding: 0 0 12px; margin: 0; backdrop-filter: none; }
+  .nav { position: sticky; top: 57px; bottom: auto; justify-content: flex-start; gap: 4px; background: rgba(13, 15, 17, 0.92); border: none; border-bottom: 1px solid var(--line); padding: 6px 14px; margin: -14px -14px 14px; backdrop-filter: blur(10px); z-index: 19; }
   .nav a { flex-direction: row; gap: 6px; font-size: 0.88rem; padding: 6px 12px; }
   .nav a .ico { font-size: 1rem; }
   .app { padding-bottom: 40px; }
