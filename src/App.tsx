@@ -10,6 +10,7 @@ import { BankZone } from './zones/Bank';
 import { HookFlowZone } from './zones/HookFlow';
 import { LoopZone } from './zones/Loop';
 import { VmZone } from './zones/VmZone';
+import { StorageZone } from './zones/Storage';
 import { zoneById } from './content/zones';
 import { DojoPage } from './ui/DojoPage';
 import { PlanPage } from './ui/PlanPage';
@@ -19,6 +20,7 @@ const ZONE_VIEWS: Record<string, ComponentType> = {
   hookflow: HookFlowZone,
   loop: LoopZone,
   vm: VmZone,
+  storage: StorageZone,
 };
 
 export function App() {
