@@ -50,3 +50,45 @@ test('progress survives reload', async ({ page }) => {
   await page.reload();
   await expect(page.locator('#w1d1')).toBeChecked();
 });
+
+test('every zone opens without console errors', async ({ page }) => {
+  const errors = trackErrors(page);
+  for (const z of ['bank', 'loop', 'hookflow', 'netcode', 'vm', 'storage']) {
+    await page.goto(`./#/zone/${z}`);
+    await expect(page.locator('h1')).toBeVisible();
+  }
+  await page.goto('./#/profile');
+  await expect(page.getByRole('heading', { name: 'Профиль' })).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test('hookflow: chaos level passes with every mechanism on', async ({ page }) => {
+  await page.goto('./#/zone/hookflow');
+  await page.getByRole('button', { name: 'Хаос' }).click();
+  for (const name of ['Transactional outbox', 'Publisher confirms', 'Ack после COMMIT', 'Проверка статуса доставки', 'Идемпотентный получатель', 'Ретраи через TTL-очереди', 'Dead-letter queue']) {
+    await page.getByText(name, { exact: true }).click();
+  }
+  await page.getByRole('button', { name: 'несколько очередей на уровень' }).click();
+  await page.getByRole('button', { name: /Запустить/ }).click();
+  await page.getByRole('button', { name: /К итогу/ }).click();
+  await expect(page.getByText('Уровень пройден.')).toBeVisible();
+});
+
+test('vm, storage and event loop interactions', async ({ page }) => {
+  const errors = trackErrors(page);
+  await page.goto('./#/zone/vm');
+  await page.getByRole('tab', { name: 'VM по шагам и GC' }).click();
+  await page.getByLabel('Пример:').selectOption('garbage');
+  await page.getByRole('button', { name: 'До конца' }).click();
+  await expect(page.getByText('[3, 9]').first()).toBeVisible();
+  await page.goto('./#/zone/storage');
+  for (let i = 0; i < 3; i++) await page.getByRole('button', { name: '+5 случайных' }).click();
+  await page.getByRole('button', { name: /kill -9/ }).click();
+  await page.getByRole('button', { name: /open\(\)/ }).click();
+  await expect(page.getByText(/Все подтверждённые записи на месте/)).toBeVisible();
+  await page.goto('./#/zone/loop');
+  await page.getByRole('tab', { name: 'Симулятор bcrypt' }).click();
+  await page.getByRole('button', { name: /Прогнать/ }).click();
+  await expect(page.getByText('игровые p95, мс')).toBeVisible();
+  expect(errors).toEqual([]);
+});
